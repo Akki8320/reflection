@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sentiment Journal - 感情分析日記</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Sentiment Journal</h1>
+            <p>心の日記を綴りましょう</p>
+        </header>
+
+        <main>
+            <section class="input-section">
+                <textarea id="journalInput" placeholder="今日はどんな一日でしたか？"></textarea>
+                <div class="button-container">
+                    <button id="analyzeBtn" title="分析する">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"></path>
+                        </svg>
+                    </button>
+                </div>
+                <div id="loading" class="hidden">
+                    <div class="spinner"></div>
+                    <p>分析中...🧠</p>
+                </div>
+            </section>
+
+            <section id="resultSection" class="result-section hidden">
+                <div class="score-card">
+                    <h2>今日の心の天気</h2>
+                    <div class="score-display">
+                        <span id="scoreValue">--</span>
+                        <span class="score-unit">点</span>
+                    </div>
+                    <p id="feedbackText" class="feedback-text"></p>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="sentimentChart"></canvas>
+                </div>
+            </section>
+
+            <section class="chart-section">
+                <h2>週間感情グラフ</h2>
+                <div class="chart-container-weekly">
+                    <canvas id="weeklyChart"></canvas>
+                </div>
+            </section>
+
+            <section id="historySection" class="history-section">
+                <h2>過去の記録</h2>
+                <div id="historyList" class="history-list">
+                    <!-- History items will be injected here -->
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="app.js"></script>
+</body>
+
+</html>
